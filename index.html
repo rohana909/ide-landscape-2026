@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programming IDEs: Where They Are and Where They're Heading (Sept 2025 – April 2026)</title>
+<style>
+  :root {
+    --navy: #1a2332;
+    --navy-light: #243044;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-500: #6b7280;
+    --gray-700: #374151;
+    --gray-900: #111827;
+    --green: #10b981;
+    --red: #ef4444;
+    --amber: #f59e0b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    color: var(--gray-900);
+    background: #fff;
+    line-height: 1.6;
+    font-size: 15px;
+  }
+
+  /* Header */
+  .header {
+    background: var(--navy);
+    color: #fff;
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+  }
+  .header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+  }
+  .header .subtitle {
+    font-size: 1.1rem;
+    color: #94a3b8;
+    margin-bottom: 1rem;
+  }
+  .header .meta {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    font-size: 0.85rem;
+    color: #64748b;
+  }
+  .header .meta span {
+    background: var(--navy-light);
+    padding: 0.3rem 0.8rem;
+    border-radius: 4px;
+  }
+
+  /* Layout */
+  .layout {
+    display: flex;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  /* Sidebar TOC */
+  .sidebar {
+    width: 260px;
+    min-width: 260px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    background: var(--gray-50);
+    border-right: 1px solid var(--gray-200);
+    padding: 1.5rem 1rem;
+    font-size: 0.85rem;
+  }
+  .sidebar h3 {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--gray-500);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .sidebar a {
+    display: block;
+    color: var(--gray-700);
+    text-decoration: none;
+    padding: 0.4rem 0.6rem;
+    border-radius: 4px;
+    margin-bottom: 2px;
+    transition: all 0.15s;
+  }
+  .sidebar a:hover {
+    background: var(--gray-200);
+    color: var(--accent);
+  }
+  .sidebar .toc-num {
+    color: var(--accent);
+    font-weight: 600;
+    margin-right: 0.4rem;
+  }
+
+  /* Main content */
+  .content {
+    flex: 1;
+    min-width: 0;
+    padding: 2.5rem 3rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 3rem 0 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--gray-200);
+    letter-spacing: -0.01em;
+  }
+  h2:first-of-type { margin-top: 0; }
+
+  h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--gray-900);
+    margin: 2rem 0 0.75rem;
+  }
+
+  h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--gray-700);
+    margin: 1.5rem 0 0.5rem;
+  }
+
+  p { margin-bottom: 1rem; }
+
+  ul, ol {
+    margin: 0 0 1.5rem 1.5rem;
+  }
+  li { margin-bottom: 0.4rem; }
+
+  strong { font-weight: 600; }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Callout boxes */
+  .callout {
+    background: var(--gray-50);
+    border-left: 4px solid var(--accent);
+    padding: 1rem 1.25rem;
+    margin: 1.5rem 0;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.95rem;
+  }
+  .callout.warn {
+    border-left-color: var(--amber);
+    background: #fffbeb;
+  }
+  .callout.good {
+    border-left-color: var(--green);
+    background: #ecfdf5;
+  }
+
+  /* Stat cards */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+  .stat-card {
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: 8px;
+    padding: 1.25rem;
+    text-align: center;
+  }
+  .stat-card .num {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.2;
+  }
+  .stat-card .label {
+    font-size: 0.8rem;
+    color: var(--gray-500);
+    margin-top: 0.25rem;
+  }
+  .stat-card .source {
+    font-size: 0.7rem;
+    color: var(--gray-300);
+    margin-top: 0.5rem;
+  }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 1.5rem 0;
+    border-radius: 8px;
+    border: 1px solid var(--gray-200);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  thead th {
+    background: var(--navy);
+    color: #fff;
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  tbody td {
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--gray-100);
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) { background: var(--gray-50); }
+  tbody tr:hover { background: #e0ecff; }
+  .up { color: var(--green); font-weight: 600; }
+  .down { color: var(--red); font-weight: 600; }
+  .flat { color: var(--gray-500); }
+
+  /* Collapsible details */
+  details {
+    margin: 1rem 0;
+    border: 1px solid var(--gray-200);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  summary {
+    padding: 0.8rem 1.2rem;
+    background: var(--gray-50);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    user-select: none;
+  }
+  summary:hover { background: var(--gray-100); }
+  details[open] summary { border-bottom: 1px solid var(--gray-200); }
+  details .inner { padding: 1rem 1.2rem; }
+
+  /* Badges */
+  .badge {
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    border-radius: 3px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .badge-blue { background: #dbeafe; color: #1e40af; }
+  .badge-green { background: #d1fae5; color: #065f46; }
+  .badge-red { background: #fee2e2; color: #991b1b; }
+  .badge-amber { background: #fef3c7; color: #92400e; }
+  .badge-gray { background: var(--gray-200); color: var(--gray-700); }
+
+  /* Sources section */
+  .sources-list {
+    list-style: none;
+    margin-left: 0;
+    font-size: 0.85rem;
+  }
+  .sources-list li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--gray-100);
+  }
+
+  /* Print */
+  @media print {
+    .sidebar { display: none; }
+    .content { padding: 1rem; }
+    .header { padding: 1.5rem; }
+    .layout { display: block; }
+    details { break-inside: avoid; }
+    details[open] summary ~ * { display: block !important; }
+    table { font-size: 0.8rem; }
+    .stat-grid { grid-template-columns: repeat(3, 1fr); }
+    a[href]::after { content: " (" attr(href) ")"; font-size: 0.7rem; color: #666; }
+  }
+
+  /* Mobile */
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+    .content { padding: 1.5rem 1rem; }
+    .header h1 { font-size: 1.5rem; }
+    .header .meta { flex-wrap: wrap; gap: 0.5rem; }
+    .stat-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Programming IDEs: Where They Are and Where They're Heading</h1>
+  <div class="subtitle">Sept 2025 &ndash; April 2026</div>
+  <div class="meta">
+    <span>April 14, 2026</span>
+    <span>Depth: Deep</span>
+    <span>24+ sources consulted</span>
+  </div>
+</div>
+
+<div class="layout">
+
+<!-- Sidebar TOC -->
+<nav class="sidebar">
+  <h3>Contents</h3>
+  <a href="#big-picture"><span class="toc-num">1</span> The Big Picture</a>
+  <a href="#landscape"><span class="toc-num">2</span> IDE Landscape: Who's Who</a>
+  <a href="#agents-table"><span class="toc-num">3</span> The Agent Ecosystem</a>
+  <a href="#ai-layer"><span class="toc-num">4</span> The AI Layer</a>
+  <a href="#shifts"><span class="toc-num">5</span> Five Shifts That Matter</a>
+  <a href="#enterprise"><span class="toc-num">6</span> Enterprise Adoption</a>
+  <a href="#surveys"><span class="toc-num">7</span> Survey Data Snapshot</a>
+  <a href="#funding"><span class="toc-num">8</span> Funding &amp; Valuations</a>
+  <a href="#sources"><span class="toc-num">9</span> Sources</a>
+</nav>
+
+<!-- Main Content -->
+<main class="content">
+
+<!-- 1. The Big Picture -->
+<h2 id="big-picture">1. The Big Picture</h2>
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="num">75.9%</div>
+    <div class="label">VS Code usage</div>
+    <div class="source">SO 2025</div>
+  </div>
+  <div class="stat-card">
+    <div class="num">$60B</div>
+    <div class="label">Cursor valuation</div>
+    <div class="source">Early 2026</div>
+  </div>
+  <div class="stat-card">
+    <div class="num">84%</div>
+    <div class="label">Devs using AI tools</div>
+    <div class="source">SO 2025</div>
+  </div>
+  <div class="stat-card">
+    <div class="num">14.1%</div>
+    <div class="label">Use AI agents daily</div>
+    <div class="source">SO 2025</div>
+  </div>
+  <div class="stat-card">
+    <div class="num">12,000+</div>
+    <div class="label">MCP servers</div>
+    <div class="source">April 2026</div>
+  </div>
+  <div class="stat-card">
+    <div class="num">46%</div>
+    <div class="label">Distrust AI accuracy</div>
+    <div class="source">SO 2025</div>
+  </div>
+</div>
+
+<ul>
+  <li><strong>AI-native editors went from niche to mainstream in under 12 months.</strong> Cursor hit $2B ARR by Feb 2026 and a $60B valuation. It now has near-parity with VS Code in PYPL search interest (12.07% vs 12.2%).</li>
+  <li><strong>VS Code still dominates at 75.9% usage</strong> but is evolving from editor into agent orchestration platform. The new VS Code Agents App (v1.115) enables parallel task execution across repos in isolated worktrees.</li>
+  <li><strong>ALL traditional IDEs are declining in search interest simultaneously</strong> &mdash; including VS Code itself (-3.2% PYPL YoY). Cursor gained +11.7% in the same period. The value is shifting to the AI layer.</li>
+  <li><strong>AI tool adoption hit 84%.</strong> 47.1% use AI daily. But trust is falling &mdash; 46% distrust AI accuracy, 66% cite &ldquo;almost right&rdquo; solutions as top frustration. Overall AI favorability dropped from 72% to 60%.</li>
+  <li><strong>Agentic coding is early but accelerating fast.</strong> Agent adoption for code review grew from 14.8% to 51.4% in 10 months. Every major IDE is building agent capabilities. 50%+ of companies now have at least half their code AI-generated.</li>
+  <li><strong>Big tech is scrambling.</strong> Google acquired Windsurf for $2.4B. OpenAI tried $3B but the deal collapsed. JetBrains made AI features free. MCP went from 0 to 12,000 servers in 18 months.</li>
+  <li><strong>The #1 developer time-waster is finding information, not writing code.</strong> AI saves ~10 hrs/week but organizational friction wastes ~10 hrs/week, netting zero. The developer-leadership empathy gap jumped 19 points in one year.</li>
+</ul>
+
+<!-- 2. IDE Landscape -->
+<h2 id="landscape">2. IDE Landscape: Who's Who</h2>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>IDE / Editor</th>
+      <th>Category</th>
+      <th>Users / Share</th>
+      <th>AI Strategy</th>
+      <th>What Changed (Sept 2025&ndash;Apr 2026)</th>
+      <th>Direction</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>VS Code</strong></td>
+      <td><span class="badge badge-blue">Dominant Editor</span></td>
+      <td>75.9% (SO 2025)<br>12.2% PYPL <span class="down">-3.2% YoY</span></td>
+      <td>GitHub Copilot built-in. Multi-model: GPT-4o, Claude 3.5, Gemini. BYOK support for Business/Enterprise.</td>
+      <td>v1.115: <strong>Agents App</strong> (preview) &mdash; parallel tasks across repos in isolated worktrees with diff viewing and PR creation. Edit Mode deprecated. Terminal agent tools.</td>
+      <td>Becoming an agent orchestration platform, not just an editor.</td>
+    </tr>
+    <tr>
+      <td><strong>Cursor</strong></td>
+      <td><span class="badge badge-green">AI-Native (VS Code fork)</span></td>
+      <td>1M DAU, 360K paying<br>12.07% PYPL <span class="up">+11.7% YoY</span><br>~70% Fortune 1000</td>
+      <td>AI-first architecture. Own models + Claude, GPT. 36% free-to-paid conversion.</td>
+      <td><strong>$2B ARR</strong> (Feb 2026), doubling every ~2 months. $60B valuation. Acquired Graphite (~$290M). 150M lines/day generated. 30%+ merged PRs are agent-generated. Now available in JetBrains IDEs (March 2026).</td>
+      <td>The benchmark. Fastest-growing SaaS company ever. Moving toward fully autonomous coding. Enterprise is 60% of revenue.</td>
+    </tr>
+    <tr>
+      <td><strong>Windsurf</strong></td>
+      <td><span class="badge badge-green">AI-Native (VS Code fork)</span></td>
+      <td>Pre-acquisition growth</td>
+      <td>Codeium's own models + third-party</td>
+      <td>OpenAI's $3B acquisition fell through (Microsoft IP issues). <strong>Google acquired for $2.4B</strong> (July 2025). Cognition grabbed remaining assets within 72 hours.</td>
+      <td>Now part of Google's stack. Future as standalone product unclear. The M&amp;A saga shows how desperate big tech is for IDE capabilities.</td>
+    </tr>
+    <tr>
+      <td><strong>JetBrains</strong><br>(IntelliJ, PyCharm, etc.)</td>
+      <td><span class="badge badge-gray">Traditional IDE Suite</span></td>
+      <td>27.1% IntelliJ (SO 2025)<br>5.71% PYPL <span class="down">-1.4% YoY</span></td>
+      <td>Junie AI agent. Free AI tier + AI Pro ($100/yr) + AI Ultimate ($300/yr). Claude 3.7 Sonnet, Gemini 2.0 Flash.</td>
+      <td><strong>Made base AI features FREE</strong> (2025.1). Launched Junie coding agent. Opened platform to Cursor (March 2026). K2 Kotlin mode default.</td>
+      <td>Defending by opening up: free AI + third-party agents. Admiration score (68.4%) trails Neovim (83%) and VS Code (77.2%).</td>
+    </tr>
+    <tr>
+      <td><strong>GitHub Copilot</strong></td>
+      <td><span class="badge badge-blue">AI Assistant (cross-IDE)</span></td>
+      <td>4.7M paid subscribers<br>~90% Fortune 100<br>Share declining: 80%+ &rarr; 60% of AI PRs</td>
+      <td>Multi-model picker: GPT-4o, o1, o3-mini, Claude 3.5 Sonnet, Gemini 2.0 Flash</td>
+      <td><strong>Agent Mode</strong> (Feb 2025) in VS Code. Copilot Edits GA. <strong>Project Padawan</strong> announced &mdash; autonomous SWE agent that takes issue assignments, generates tested PRs in cloud sandboxes.</td>
+      <td>Autocomplete &rarr; Edits &rarr; Agent &rarr; Autonomous SWE. Clear trajectory toward full coding autonomy. But losing share to Cursor.</td>
+    </tr>
+    <tr>
+      <td><strong>Zed</strong></td>
+      <td><span class="badge badge-green">Performance Editor (Rust)</span></td>
+      <td>Growing (no public numbers)</td>
+      <td>Zeta2 edit prediction (+30% over Zeta1). Claude Code via ACP (Agent Communication Protocol).</td>
+      <td>Windows release (Oct 2025). Shipped debugger, REPL, SSH remote dev, dev containers, split diffs, native Git. 66 Git improvements from community in 2 months.</td>
+      <td>Open-source, fast, agent-friendly. ACP positions it as preferred editor for agent workflows. The Neovim successor bet.</td>
+    </tr>
+    <tr>
+      <td><strong>Replit</strong></td>
+      <td><span class="badge badge-amber">Cloud IDE / Agent Platform</span></td>
+      <td>$9B valuation (March 2026)</td>
+      <td>Agent 4: 10x faster, parallel agents, Infinite Canvas. ~90% merge conflict resolution.</td>
+      <td>$400M funding at $9B (3x in 6 months). Agent 4 handles auth/database/backend/frontend simultaneously. Multi-format output (mobile, web, decks, videos).</td>
+      <td>Most aggressive bet on AI-builds-everything. Positioning as &ldquo;vibe coding&rdquo; platform for non-developers. Databricks enterprise connector.</td>
+    </tr>
+    <tr>
+      <td><strong>Neovim / Vim</strong></td>
+      <td><span class="badge badge-gray">Terminal Editor</span></td>
+      <td>24.3% Vim (SO 2025) <span class="up">+2.7pp YoY</span><br>Admiration: 83% (highest)</td>
+      <td>avante.nvim (17.8K stars). Supports Claude, Copilot, etc.</td>
+      <td><strong>Only traditional editor showing growth</strong> (21.6% &rarr; 24.3%). GSoC 2026 participation. Rich AI plugin ecosystem.</td>
+      <td>The anti-IDE that keeps winning. Thrives by being maximally extensible. AI plugins bolt on naturally.</td>
+    </tr>
+    <tr>
+      <td><strong>Xcode</strong></td>
+      <td><span class="badge badge-gray">Platform IDE</span></td>
+      <td>Apple ecosystem</td>
+      <td>On-device ML completion (Apple silicon). Anthropic + OpenAI as LLM providers.</td>
+      <td>Xcode 26.3: <strong>agentic coding capabilities</strong>. Chose to integrate third-party LLMs rather than build own coding model.</td>
+      <td>Apple decided NOT to build a coding LLM &mdash; significant signal about market structure. Integrates, doesn't compete.</td>
+    </tr>
+    <tr>
+      <td><strong>Android Studio</strong></td>
+      <td><span class="badge badge-gray">Platform IDE</span></td>
+      <td>9.85% PYPL <span class="down">-1.3% YoY</span></td>
+      <td>Gemini built-in. Android Studio Cloud (Early Access) via Firebase Studio.</td>
+      <td>Browser-based cloud IDE preview. Live Edit for Compose.</td>
+      <td>Following Gemini-everywhere strategy. Cloud IDE is the notable architectural move.</td>
+    </tr>
+    <tr>
+      <td><strong>Visual Studio</strong></td>
+      <td><span class="badge badge-red">Declining</span></td>
+      <td>29% (SO 2025)<br>24.44% PYPL <span class="down">-4.1% YoY</span></td>
+      <td>Copilot integration. Native MCP server support added.</td>
+      <td>Steepest PYPL decline of any major IDE (-4.1%). Being cannibalized by VS Code + Copilot.</td>
+      <td>Microsoft's investment is clearly in VS Code as the platform. Visual Studio is legacy.</td>
+    </tr>
+    <tr>
+      <td><strong>Eclipse</strong></td>
+      <td><span class="badge badge-red">Declining</span></td>
+      <td>8.88% PYPL <span class="down">-1.2% YoY</span><br>Not in SO 2025 top 5</td>
+      <td>Limited AI integration</td>
+      <td>Dropped from Stack Overflow top-5 entirely.</td>
+      <td>Java enterprise holdout only. Fading.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<!-- 3. The Agent Ecosystem -->
+<h2 id="agents-table">3. The Agent Ecosystem</h2>
+
+<p>A new category has emerged alongside traditional IDEs: <strong>coding agents</strong> that operate in terminals, VS Code extensions, or as standalone tools. These aren't IDEs &mdash; they're autonomous coding systems that use IDEs (or bypass them entirely).</p>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>Agent</th>
+      <th>Type</th>
+      <th>Traction</th>
+      <th>Key Metric</th>
+      <th>What It Does</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Claude Code</strong></td>
+      <td>Terminal agent</td>
+      <td>Open-sourced, 300+ MCP integrations</td>
+      <td>72.5% SWE-bench, <strong>81% retention at 20 weeks</strong></td>
+      <td>Lives in terminal, understands codebase, edits files, runs commands autonomously. Up to 1M token context.</td>
+    </tr>
+    <tr>
+      <td><strong>Cline</strong></td>
+      <td>VS Code extension</td>
+      <td><strong>51K+ GitHub stars, 5M+ installs</strong></td>
+      <td>Most popular open-source AI coding extension</td>
+      <td>BYO API key, open-source, no vendor lock-in. Full agent capabilities inside VS Code.</td>
+    </tr>
+    <tr>
+      <td><strong>Aider</strong></td>
+      <td>Terminal CLI</td>
+      <td>42.7K+ GitHub stars, 3.4M pip installs</td>
+      <td><strong>15B tokens/week</strong> processed</td>
+      <td>Git-native terminal agent. BYO model. Open-source.</td>
+    </tr>
+    <tr>
+      <td><strong>Augment Code</strong></td>
+      <td>IDE plugin</td>
+      <td>$977M valuation, $252M funding</td>
+      <td>Enterprise focus, ~$20M revenue</td>
+      <td>Specializes in large production codebases. 144 active competitors in space.</td>
+    </tr>
+    <tr>
+      <td><strong>Copilot Agent</strong></td>
+      <td>Built into VS Code</td>
+      <td>18% adoption among AI users</td>
+      <td>Project Padawan: autonomous SWE agent</td>
+      <td>Agent Mode iterates on code, fixes errors. Padawan will take issue assignments and generate tested PRs.</td>
+    </tr>
+    <tr>
+      <td><strong>Cursor Agent</strong></td>
+      <td>Built into Cursor</td>
+      <td>19.3% adoption among AI users</td>
+      <td>30%+ of merged PRs at Anysphere are agent-generated</td>
+      <td>Multi-file reasoning, plan-execute-test-iterate loop. The agent that proved the model.</td>
+    </tr>
+    <tr>
+      <td><strong>Junie</strong></td>
+      <td>Built into JetBrains</td>
+      <td>Available across JetBrains IDEs</td>
+      <td>Localized for 9+ languages</td>
+      <td>JetBrains' competitive response to Cursor Agent and Copilot Agent.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="callout">
+<strong>The pattern:</strong> Terminal agents (Claude Code, Aider) operate <em>alongside</em> the IDE using the filesystem and CLI as their interface. Extension agents (Cline, Copilot) operate <em>inside</em> the IDE. Built-in agents (Cursor, Junie) are part of the IDE itself. All three patterns are growing. The common thread is MCP as the integration layer.
+</div>
+
+<!-- 4. The AI Layer -->
+<h2 id="ai-layer">4. The AI Layer: What Developers Actually Use</h2>
+
+<h3>AI Tool Adoption (Stack Overflow 2025)</h3>
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="num">84%</div>
+    <div class="label">Total AI adoption</div>
+  </div>
+  <div class="stat-card">
+    <div class="num">47.1%</div>
+    <div class="label">Use AI daily</div>
+  </div>
+  <div class="stat-card">
+    <div class="num">17.7%</div>
+    <div class="label">Use AI weekly</div>
+  </div>
+  <div class="stat-card">
+    <div class="num">16.2%</div>
+    <div class="label">No plans to use</div>
+  </div>
+</div>
+
+<h3>LLM Rankings (Stack Overflow 2025)</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Model</th><th>Usage %</th><th>Change</th></tr></thead>
+  <tbody>
+    <tr><td>OpenAI GPT</td><td>81.4%</td><td class="flat">Dominant</td></tr>
+    <tr><td><strong>Claude Sonnet</strong></td><td><strong>42.8%</strong></td><td><span class="up">+34.7pp (from 8.1%)</span></td></tr>
+    <tr><td>Gemini Flash</td><td>35.3%</td><td class="flat">New entry</td></tr>
+    <tr><td>OpenAI Reasoning</td><td>34.6%</td><td class="flat">New entry</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="callout good">
+<strong>Claude Sonnet's 5x jump</strong> (8.1% &rarr; 42.8% in one year) is the largest single shift in the Stack Overflow survey. This correlates with Claude Code's 81% 20-week retention and Anthropic appearing in 1 in 5 businesses (Ramp data).
+</div>
+
+<h3>AI Agent Adoption (Stack Overflow 2025)</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Usage Pattern</th><th>%</th></tr></thead>
+  <tbody>
+    <tr><td>Use agents daily at work</td><td>14.1%</td></tr>
+    <tr><td>Use agents weekly at work</td><td>9.0%</td></tr>
+    <tr><td>Use agents monthly/infrequent</td><td>7.8%</td></tr>
+    <tr><td>Plan to adopt agents</td><td>17.4%</td></tr>
+    <tr><td>Prefer autocomplete only</td><td>13.8%</td></tr>
+    <tr><td>No plans to adopt agents</td><td>37.9%</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>JetBrains Developer Ecosystem 2025 (n=24,534)</h3>
+<ul>
+  <li><strong>85%</strong> of developers regularly use AI tools for coding</li>
+  <li><strong>62%</strong> use at least one AI coding assistant, agent, or code editor</li>
+  <li><strong>88%</strong> of AI users save 1+ hours/week; <strong>19%</strong> save 8+ hours/week</li>
+  <li><strong>68%</strong> anticipate AI proficiency becoming a job requirement</li>
+  <li><strong>99%</strong> express some concern about AI in coding (quality, reliability, security)</li>
+  <li>Most orgs still in pilot phase, not full integration</li>
+</ul>
+
+<h3>The Trust Paradox</h3>
+<div class="callout warn">
+<strong>Usage is up but trust is down.</strong> 80% of developers use AI tools, but trust dropped from 40% to 29% year-over-year. 66% cite &ldquo;almost right&rdquo; code as the top frustration. 45.2% struggle debugging AI-generated code. Overall AI favorability fell from 72% to 60%. The honeymoon phase is ending &mdash; developers want accuracy and reliability, not more features.
+</div>
+
+<!-- 5. Five Shifts That Matter -->
+<h2 id="shifts">5. Five Shifts That Matter</h2>
+
+<details open>
+<summary>Shift 1: The IDE Is Becoming an Agent Runtime</summary>
+<div class="inner">
+<p>The IDE is no longer just where you write code. It's where agents write code. The shift from &ldquo;code editor&rdquo; to &ldquo;agent orchestration platform&rdquo; is the defining architectural change of this period.</p>
+
+<h4>Evidence</h4>
+<ul>
+  <li><strong>VS Code Agents App</strong> (v1.115): parallel task execution across repos in isolated worktrees with diff viewing and PR creation</li>
+  <li><strong>Cursor</strong>: 30%+ of merged PRs at Anysphere are agent-generated</li>
+  <li><strong>GitHub Copilot</strong>: Agent Mode &rarr; Project Padawan (fully autonomous SWE agent)</li>
+  <li><strong>Replit Agent 4</strong>: parallel agents handling full-stack dev simultaneously</li>
+  <li><strong>Zed</strong>: ACP (Agent Communication Protocol) for Claude Code integration</li>
+  <li><strong>Jellyfish data</strong>: Code review agent adoption grew from 14.8% to 51.4% in 10 months</li>
+  <li><strong>Copilot share declining</strong>: from 80%+ to 60% of AI-assisted PRs as Cursor agents grow from &lt;20% to ~40%</li>
+</ul>
+
+<h4>What this means</h4>
+<p>IDEs need to manage agent tasks, show diffs, handle approvals, resolve conflicts, and provide context. The UI shifts from &ldquo;text editor with sidebar&rdquo; to &ldquo;task dashboard with code views.&rdquo; Domain-specific IDEs that can provide rich, structured context to agents (not just text files) have a structural advantage.</p>
+</div>
+</details>
+
+<details>
+<summary>Shift 2: VS Code Forks Are the New IDE Category</summary>
+<div class="inner">
+<p>VS Code's open-source codebase has become the &ldquo;Linux kernel&rdquo; of editors &mdash; the base layer others build on.</p>
+
+<h4>Evidence</h4>
+<ul>
+  <li><strong>Cursor</strong>: VS Code fork, $60B valuation, near-parity in PYPL search interest (12.07% vs 12.2%)</li>
+  <li><strong>Windsurf</strong>: VS Code fork, acquired by Google for $2.4B</li>
+  <li><strong>Void</strong>: Open-source VS Code fork, seed stage</li>
+  <li><strong>Antigravity</strong>: 4.79% PYPL share, +4.8% YoY</li>
+  <li>OpenAI tried to buy Windsurf for $3B rather than building from scratch &mdash; then Google outmaneuvered them</li>
+</ul>
+
+<h4>What this means</h4>
+<p>Anyone with a strong AI model can fork VS Code and ship an AI-native editor in months. This is a structural advantage for the VS Code ecosystem AND a threat to non-VS-Code IDEs. Extensions, themes, keybindings, and settings all carry over. The switching cost from VS Code to a VS Code fork is near zero.</p>
+</div>
+</details>
+
+<details>
+<summary>Shift 3: AI Features Went From Premium to Table Stakes</summary>
+<div class="inner">
+<h4>Evidence</h4>
+<ul>
+  <li><strong>JetBrains</strong> made base AI features free (was paid-only) &mdash; direct response to Cursor</li>
+  <li><strong>GitHub Copilot</strong> launched a free tier</li>
+  <li><strong>84%</strong> of developers use AI tools (SO 2025) &mdash; it's no longer optional</li>
+  <li><strong>68%</strong> anticipate AI proficiency becoming a job requirement (JetBrains)</li>
+  <li>Every IDE now ships some AI &mdash; autocomplete was 2023, inline edits were 2024, agents are 2025-2026</li>
+</ul>
+
+<h4>What this means</h4>
+<p>Having AI in your IDE is no longer a differentiator &mdash; it's expected. The differentiator is now <strong>quality and domain-specificity</strong> of AI assistance. Generic code completion is commoditized. Deep understanding of your specific domain (framework APIs, data types, toolchain conventions) is the moat.</p>
+</div>
+</details>
+
+<details>
+<summary>Shift 4: Open Protocols Are Connecting Everything</summary>
+<div class="inner">
+<h4>The Protocol Stack</h4>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Protocol</th><th>Purpose</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td><strong>LSP</strong> (Language Server Protocol)</td><td>Language intelligence (completions, diagnostics, go-to-def)</td><td>Standard. Universal adoption.</td></tr>
+    <tr><td><strong>DAP</strong> (Debug Adapter Protocol)</td><td>Debugger integration</td><td>Widely adopted.</td></tr>
+    <tr><td><strong>MCP</strong> (Model Context Protocol)</td><td>AI model &harr; tool integration</td><td><strong>Explosive growth.</strong> 12,000+ servers, 97M monthly SDK downloads, 80% Fortune 500. Faster adoption than LSP.</td></tr>
+    <tr><td><strong>ACP</strong> (Agent Communication Protocol)</td><td>Agent &harr; editor communication</td><td>Emerging. Zed + Claude Code.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h4>MCP Adoption Timeline</h4>
+<ul>
+  <li><strong>Nov 2024</strong>: Anthropic open-sources MCP</li>
+  <li><strong>Early 2025</strong>: 200+ community-built servers</li>
+  <li><strong>April 2026</strong>: 12,000+ servers, 200+ native tool integrations</li>
+  <li>Supported by: Claude, Cursor, Windsurf, VS Code, <strong>Visual Studio</strong> (native MCP server support added)</li>
+</ul>
+
+<h4>What this means</h4>
+<p>Domain-specific IDEs that speak these protocols get AI capabilities &ldquo;for free&rdquo; from the ecosystem. Those that don't are building everything from scratch. MCP is especially important &mdash; it's how AI models discover and use your IDE's unique capabilities. It's the &ldquo;USB-C for AI.&rdquo;</p>
+</div>
+</details>
+
+<details>
+<summary>Shift 5: The Real Bottleneck Isn't Code &mdash; It's Context</summary>
+<div class="inner">
+<h4>Evidence</h4>
+<ul>
+  <li><strong>#1 developer time-waster: finding information</strong> (services, docs, APIs) &mdash; not coding. (Atlassian DX Report 2025, n=3,500)</li>
+  <li>AI saves ~10 hrs/week but organizational friction wastes ~10 hrs/week &mdash; <strong>net zero</strong></li>
+  <li><strong>35%</strong> of developers use 6-10 distinct tools daily</li>
+  <li><strong>66%</strong> frustrated by &ldquo;almost right&rdquo; AI solutions (SO 2025)</li>
+  <li><strong>72%</strong> do not use &ldquo;vibe coding&rdquo; professionally</li>
+  <li>Developer-leadership empathy gap: <strong>63%</strong> say leaders don't understand their pain (up from 44% &mdash; a 19-point jump in one year)</li>
+</ul>
+
+<h4>What this means</h4>
+<p>When agents generate 30%+ of code, the IDE's value proposition shifts from &ldquo;help me write code&rdquo; to &ldquo;help me understand, verify, and orchestrate code.&rdquo; The winning IDE will be the one that reduces <strong>information-finding friction</strong> &mdash; smart search, context-aware help, API discovery, inline documentation. Domain expertise (understanding what the code <em>should</em> do) becomes the moat, not generic editing features. The 72% who reject &ldquo;vibe coding&rdquo; want precision, not generation volume.</p>
+</div>
+</details>
+
+<!-- 6. Enterprise Adoption -->
+<h2 id="enterprise">6. Enterprise Adoption</h2>
+
+<h3>Adoption Velocity</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Metric</th><th>Value</th><th>Source</th></tr></thead>
+  <tbody>
+    <tr><td>Teams using AI in workflows</td><td><strong>90%</strong> (up from 61% YoY)</td><td><a href="https://jellyfish.co/blog/2025-ai-metrics-in-review/" target="_blank">Jellyfish</a></td></tr>
+    <tr><td>Code assistant adoption</td><td>49% &rarr; <strong>69%</strong> (Jan&ndash;Oct 2025)</td><td>Jellyfish</td></tr>
+    <tr><td>Fortune 100 with Copilot</td><td><strong>~90%</strong></td><td>Multiple</td></tr>
+    <tr><td>Fortune 1000 with Cursor</td><td><strong>~70%</strong></td><td><a href="https://sacra.com/c/cursor/" target="_blank">Sacra</a></td></tr>
+    <tr><td>Daily AI coding tool use</td><td><strong>50%</strong> (65% in top-quartile orgs)</td><td><a href="https://menlovc.com/perspective/2025-the-state-of-generative-ai-in-the-enterprise/" target="_blank">Menlo VC</a></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Productivity Impact (Jellyfish, 0% &rarr; 100% AI adoption)</h3>
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="num">+113%</div>
+    <div class="label">PRs merged per engineer</div>
+    <div class="source">1.36 &rarr; 2.9</div>
+  </div>
+  <div class="stat-card">
+    <div class="num">-24%</div>
+    <div class="label">Median cycle time</div>
+    <div class="source">16.7 &rarr; 12.7 hours</div>
+  </div>
+  <div class="stat-card">
+    <div class="num">+26%</div>
+    <div class="label">Bug fix PRs</div>
+    <div class="source">7.5% &rarr; 9.5% of total</div>
+  </div>
+</div>
+
+<h3>Market Share Shift</h3>
+<p>Copilot's share of AI-assisted PRs <strong>declined from 80%+ to 60%</strong> between January and October 2025. Cursor grew from &lt;20% to nearly 40% in the same period. Open-source agents (Cline, Aider) are further fragmenting the market.</p>
+
+<div class="callout">
+<strong>Enterprise revenue breakdown:</strong> GitHub Copilot has 4.7M paid subscribers (Jan 2026). Cursor's enterprise revenue is ~60% of its $2B ARR. The AI coding tools total market is approximately $7.5B (2025), projected $9.5B (2026), with long-range forecasts of $24B&ndash;$127B by 2030&ndash;2032 depending on scope definition.
+</div>
+
+<!-- 7. Survey Data Snapshot -->
+<h2 id="surveys">7. Survey Data Snapshot</h2>
+
+<details open>
+<summary>Stack Overflow Developer Survey 2025</summary>
+<div class="inner">
+<h4>IDE Rankings</h4>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>IDE</th><th>Usage %</th></tr></thead>
+  <tbody>
+    <tr><td>VS Code</td><td>75.9%</td></tr>
+    <tr><td>Visual Studio</td><td>29.0%</td></tr>
+    <tr><td>Notepad++</td><td>27.4%</td></tr>
+    <tr><td>IntelliJ IDEA</td><td>27.1%</td></tr>
+    <tr><td>Vim</td><td>24.3%</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h4>Language Rankings</h4>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Language</th><th>Usage %</th><th>Change</th></tr></thead>
+  <tbody>
+    <tr><td>JavaScript</td><td>66.0%</td><td class="flat">Stable #1</td></tr>
+    <tr><td>HTML/CSS</td><td>61.9%</td><td></td></tr>
+    <tr><td>SQL</td><td>58.6%</td><td></td></tr>
+    <tr><td>Python</td><td>57.9%</td><td><span class="up">+7pp YoY</span></td></tr>
+    <tr><td>Bash/Shell</td><td>48.7%</td><td></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h4>AI Sentiment</h4>
+<ul>
+  <li>Very favorable: 22.9% | Favorable: 36.8% | Indifferent: 17.6% | Unfavorable: 10.8% | Very unfavorable: 9.6%</li>
+  <li>Overall positive: <strong>60%</strong> (down from 72%+)</li>
+  <li>Trust AI accuracy: 33% | Distrust: <strong>46%</strong></li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>JetBrains Developer Ecosystem 2025 (n=24,534, Apr&ndash;Jun 2025)</summary>
+<div class="inner">
+<ul>
+  <li>85% use AI tools regularly</li>
+  <li>62% use AI coding assistants/agents</li>
+  <li>88% save 1+ hr/week with AI; 19% save 8+ hrs</li>
+  <li>TypeScript: most dramatic usage rise in 5 years</li>
+  <li>PostgreSQL edged out MySQL as #1 database</li>
+  <li>AWS leads cloud; GCP and Azure each ~25%</li>
+  <li>41% of respondents were Gen Z</li>
+  <li>66% don't believe current metrics reflect their real contribution</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>TIOBE Index &mdash; April 2026</summary>
+<div class="inner">
+<div class="table-wrap">
+<table>
+  <thead><tr><th>#</th><th>Language</th><th>Rating</th><th>YoY</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Python</td><td>20.97%</td><td><span class="down">-2.11%</span></td></tr>
+    <tr><td>2</td><td>C</td><td>12.34%</td><td><span class="up">+2.39%</span></td></tr>
+    <tr><td>3</td><td>C++</td><td>8.03%</td><td><span class="down">-2.30%</span></td></tr>
+    <tr><td>4</td><td>Java</td><td>7.79%</td><td><span class="down">-1.84%</span></td></tr>
+    <tr><td>5</td><td>C#</td><td>5.98%</td><td><span class="up">+1.59%</span></td></tr>
+    <tr><td>6</td><td>JavaScript</td><td>3.11%</td><td><span class="down">-0.60%</span></td></tr>
+    <tr><td>9</td><td>R</td><td>1.62%</td><td><span class="up">+0.43%</span></td></tr>
+    <tr><td>16</td><td>Rust</td><td>1.09%</td><td><span class="up">+0.13%</span></td></tr>
+    <tr><td>17</td><td>MATLAB</td><td>1.05%</td><td><span class="flat">-0.02%</span></td></tr>
+  </tbody>
+</table>
+</div>
+<p>TIOBE notes: &ldquo;Rust's adoption rate may be plateauing&rdquo; &mdash; dropped from #13 to #16.</p>
+</div>
+</details>
+
+<details>
+<summary>PYPL IDE Index &mdash; April 2026</summary>
+<div class="inner">
+<div class="table-wrap">
+<table>
+  <thead><tr><th>IDE</th><th>Share</th><th>YoY</th></tr></thead>
+  <tbody>
+    <tr><td>VS Code</td><td>12.20%</td><td><span class="down">-3.2%</span></td></tr>
+    <tr><td>Cursor</td><td>12.07%</td><td><span class="up">+11.7%</span></td></tr>
+    <tr><td>Android Studio</td><td>9.85%</td><td><span class="down">-1.3%</span></td></tr>
+    <tr><td>Eclipse</td><td>8.88%</td><td><span class="down">-1.2%</span></td></tr>
+    <tr><td>PyCharm</td><td>6.20%</td><td><span class="down">-3.9%</span></td></tr>
+    <tr><td>IntelliJ</td><td>5.71%</td><td><span class="down">-1.4%</span></td></tr>
+    <tr><td>Antigravity</td><td>4.79%</td><td><span class="up">+4.8%</span></td></tr>
+    <tr><td>Visual Studio</td><td>3.48%</td><td><span class="down">-4.1%</span></td></tr>
+  </tbody>
+</table>
+</div>
+<p><strong>Key insight:</strong> Every traditional IDE is declining. Every AI-native editor is growing. Cursor achieved near-parity with VS Code in search interest in a single year.</p>
+</div>
+</details>
+
+<!-- 8. Funding & Valuations -->
+<h2 id="funding">8. Funding &amp; Valuations</h2>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>Company</th>
+      <th>Latest Valuation</th>
+      <th>Latest Funding</th>
+      <th>Date</th>
+      <th>Revenue</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Cursor</strong> (Anysphere)</td>
+      <td>$60B</td>
+      <td>$2.3B Series D</td>
+      <td>Early 2026</td>
+      <td>$2B ARR (Feb 2026)</td>
+    </tr>
+    <tr>
+      <td><strong>Replit</strong></td>
+      <td>$9B</td>
+      <td>$400M</td>
+      <td>March 2026</td>
+      <td>Not disclosed</td>
+    </tr>
+    <tr>
+      <td><strong>Augment Code</strong></td>
+      <td>$977M</td>
+      <td>$252M (5 rounds)</td>
+      <td>2024</td>
+      <td>~$20M est.</td>
+    </tr>
+    <tr>
+      <td><strong>Windsurf</strong> (Codeium)</td>
+      <td>$2.4B (acquisition)</td>
+      <td>Acquired by Google</td>
+      <td>July 2025</td>
+      <td>Not disclosed</td>
+    </tr>
+    <tr>
+      <td><strong>Zed Industries</strong></td>
+      <td>~$200M est.</td>
+      <td>$13.5M known</td>
+      <td>2024</td>
+      <td>Not disclosed</td>
+    </tr>
+    <tr>
+      <td><strong>GitHub Copilot</strong></td>
+      <td>Part of Microsoft</td>
+      <td>N/A</td>
+      <td>N/A</td>
+      <td>4.7M paid subs (Jan 2026)</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Cursor's Growth Trajectory</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Date</th><th>ARR</th><th>Valuation</th></tr></thead>
+  <tbody>
+    <tr><td>Aug 2024</td><td>&mdash;</td><td>$400M (Series A, $60M)</td></tr>
+    <tr><td>Dec 2024</td><td>&mdash;</td><td>$2.5B (Series B, $105M)</td></tr>
+    <tr><td>Jan 2025</td><td>$100M</td><td>~$2.5B</td></tr>
+    <tr><td>June 2025</td><td>$500M</td><td>$9.9B (Series C, $900M)</td></tr>
+    <tr><td>Nov 2025</td><td>$1B</td><td>$29.3B (Series D, $2.3B)</td></tr>
+    <tr><td>Feb 2026</td><td>$2B</td><td>$60B</td></tr>
+  </tbody>
+</table>
+</div>
+<p>$100M to $2B ARR in ~13 months. No SaaS company has ever scaled this fast.</p>
+
+<!-- 9. Sources -->
+<h2 id="sources">9. Sources</h2>
+
+<ul class="sources-list">
+  <li><a href="https://survey.stackoverflow.co/2025/" target="_blank">Stack Overflow Developer Survey 2025</a> &mdash; IDE rankings, AI adoption, LLM usage, agent adoption, sentiment</li>
+  <li><a href="https://devecosystem-2025.jetbrains.com/" target="_blank">JetBrains State of Developer Ecosystem 2025</a> &mdash; n=24,534; AI adoption, language trends, tool usage</li>
+  <li><a href="https://www.tiobe.com/tiobe-index/" target="_blank">TIOBE Index, April 2026</a> &mdash; Programming language rankings</li>
+  <li><a href="https://pypl.github.io/IDE.html" target="_blank">PYPL IDE Index, April 2026</a> &mdash; IDE search interest share and YoY changes</li>
+  <li><a href="https://sacra.com/c/cursor/" target="_blank">Sacra &mdash; Cursor Revenue &amp; Funding</a> &mdash; ARR trajectory, valuation, user metrics, enterprise data</li>
+  <li><a href="https://jellyfish.co/blog/2025-ai-metrics-in-review/" target="_blank">Jellyfish &mdash; 2025 AI Metrics in Review</a> &mdash; Enterprise adoption rates, productivity impact, agent adoption growth</li>
+  <li><a href="https://www.atlassian.com/blog/developer/developer-experience-report-2025" target="_blank">Atlassian DX Report 2025</a> &mdash; Developer pain points, time-wasters, leadership empathy gap (n=3,500)</li>
+  <li><a href="https://menlovc.com/perspective/2025-the-state-of-generative-ai-in-the-enterprise/" target="_blank">Menlo VC &mdash; State of GenAI in the Enterprise</a> &mdash; Enterprise AI adoption benchmarks</li>
+  <li><a href="https://code.visualstudio.com/updates" target="_blank">VS Code Release Notes</a> &mdash; v1.115 Agents App, terminal agent tools, BYOK</li>
+  <li><a href="https://blog.jetbrains.com/idea/2025/04/intellij-idea-2025-1/" target="_blank">JetBrains Blog &mdash; IntelliJ IDEA 2025.1</a> &mdash; Free AI tier, Junie agent, model support</li>
+  <li><a href="https://github.blog/news-insights/product-news/github-copilot-the-agent-awakens/" target="_blank">GitHub Blog &mdash; Copilot Agent Mode</a> &mdash; Agent Mode, Project Padawan, multi-model support</li>
+  <li><a href="https://modelcontextprotocol.io/specification/2025-03-26" target="_blank">MCP Specification</a> &mdash; Protocol standard, March 2025 update</li>
+  <li><a href="https://github.com/anthropics/claude-code" target="_blank">Claude Code (GitHub)</a> &mdash; Open-source terminal agent, MCP integrations</li>
+  <li><a href="https://zed.dev/blog" target="_blank">Zed Blog</a> &mdash; ACP protocol, Zeta2 model, platform expansion</li>
+  <li><a href="https://blog.replit.com/" target="_blank">Replit Blog</a> &mdash; Agent 4, $9B valuation, Infinite Canvas</li>
+  <li><a href="https://developer.apple.com/xcode/" target="_blank">Apple Developer &mdash; Xcode</a> &mdash; Agentic coding, third-party LLM integration</li>
+  <li><a href="https://developer.android.com/studio" target="_blank">Android Studio</a> &mdash; Gemini integration, Cloud IDE preview</li>
+  <li><a href="https://www.grandviewresearch.com/industry-analysis/ai-code-tools-market-report" target="_blank">Grand View Research</a> &mdash; AI code tools market ($4.86B 2023, 27.1% CAGR)</li>
+  <li><a href="https://www.marketsandmarkets.com/Market-Reports/ai-code-assistant-market-364812594.html" target="_blank">MarketsandMarkets</a> &mdash; AI code assistant market ($8.14B 2025, 48.1% CAGR)</li>
+  <li><a href="https://codeanywhere.com/blog/" target="_blank">Codeanywhere / Gartner</a> &mdash; 60% cloud workloads via browser IDEs by 2026</li>
+  <li><a href="https://learn.microsoft.com/en-us/visualstudio/ide/mcp-servers" target="_blank">Microsoft &mdash; MCP in Visual Studio</a> &mdash; Native MCP server support</li>
+  <li><a href="https://github.com/yetone/avante.nvim" target="_blank">avante.nvim</a> &mdash; Neovim AI plugin, 17.8K stars</li>
+  <li><a href="https://www.augmentcode.com/" target="_blank">Augment Code</a> &mdash; $977M valuation, enterprise focus</li>
+  <li><a href="https://thenewstack.io/open-source-coding-agents-like-opencode-cline-and-aider-are-solving-a-huge-headache-for-developers/" target="_blank">TheNewStack &mdash; Open Source Coding Agents</a> &mdash; Cline, Aider, open-source ecosystem</li>
+</ul>
+
+<div style="margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--gray-200); font-size: 0.8rem; color: var(--gray-500); text-align: center;">
+  Generated April 14, 2026 &mdash; Data reflects publicly available sources as of this date. Market size estimates vary significantly across research firms.
+</div>
+
+</main>
+</div>
+
+</body>
+</html>
